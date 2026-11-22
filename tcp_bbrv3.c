@@ -2371,7 +2371,11 @@ __bpf_kfunc static void bbr_set_state(struct sock *sk, u8 new_state)
 
 static struct tcp_congestion_ops tcp_bbr_cong_ops __read_mostly = {
 	.flags		= TCP_CONG_NON_RESTRICTED | TCP_CONG_WANTS_CE_EVENTS,
+#ifdef TCP_LEO_BBR
 	.name		= "leo-bbrv3",
+#else /* TCP_LEO_BBR */
+	.name		= "bbrv3",
+#endif /* ! TCP_LEO_BBR */
 	.owner		= THIS_MODULE,
 	.init		= bbr_init,
 #ifdef TCP_LEO_BBR
