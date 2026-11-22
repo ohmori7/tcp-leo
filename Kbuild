@@ -2,6 +2,8 @@
 obj-m := tcp_leo.o
 obj-m += tcp_leo_cubic.o
 CFLAGS_tcp_leo_cubic.o := -DTCP_LEO_CUBIC
+obj-m += tcp_leo_cubic++.o
+CFLAGS_tcp_leo_cubic++.o := -DTCP_LEO_CUBIC
 obj-m += tcp_leo_bbrv1.o
 CFLAGS_tcp_leo_bbrv1.o := -DTCP_LEO_BBR
 #
