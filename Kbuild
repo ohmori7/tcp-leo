@@ -17,6 +17,14 @@ obj-m += tcp_pcc_vivace.o
 # do not allow any warnings.
 ccflags-y += -Werror
 
+# TCP LEO kernel core modification to send pending packets.
+ifeq ($(HAVE_TCP_PUSH_PENDING_FRAMES),Y)
+        ccflags-y += -DHAVE_TCP_PUSH_PENDING_FRAMES
+endif
+ifeq ($(HAVE_TCP_CHECK_SPACE),Y)
+        ccflags-y += -DHAVE_TCP_CHECK_SPACE
+endif
+
 # new congestion control call back arguments at least since Linux 6.13.7.
 ifeq ($(NEW_CC),Y)
 	ccflags-y += -DNEW_CC

@@ -334,14 +334,14 @@ leo_resume_transmission(struct leo *leo)
 
 	/* wake up the socket if necessary. */
 	/* open code of tcp_data_snd_check() in tcp_input.c. */
-#ifdef TCP_LEO
+#if defined(HAVE_TCP_PUSH_PENDING_FRAMES) && defined(HAVE_TCP_CHECK_SPACE)
 	/*
 	 * XXX: these functions are not exported by default, and
 	 *	thus require kernel modifications.
 	 */
 	tcp_push_pending_frames(sk);
 	tcp_check_space(sk);
-#else /* TCP_LEO */
+#else /* HAVE_TCP_PUSH_PENDING_FRAMES && HAVE_TCP_CHECK_SPACE */
 	/*
 	 * XXX: should call tcp_push_pending_frames(),
 	 * but symbol is missing...
