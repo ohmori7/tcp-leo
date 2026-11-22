@@ -53,5 +53,5 @@ ifeq ($(HAVE_TCP_DCTCP),Y)
 	CFLAGS_tcp_bbrv3.o += -I$(KDIR)/net/ipv4/
 
 	obj-m += tcp_leo_bbrv3.o
-	CFLAGS_tcp_leo_bbrv3.o += -I$(KDIR)/net/ipv4/
+	CFLAGS_tcp_leo_bbrv3.o += -I$(KDIR)/net/ipv4/ -DTCP_LEO_BBR
 endif
