@@ -165,6 +165,7 @@ __bpf_kfunc static void cubictcp_cwnd_event(struct sock *sk, enum tcp_ca_event e
 {
 	struct bictcp *ca = inet_csk_ca(sk);
 
+#ifdef TCP_LEO_CUBIC
 	if (event == CA_EVENT_LOSS) {
 		struct tcp_sock *tp = tcp_sk(sk);
 
@@ -174,6 +175,7 @@ __bpf_kfunc static void cubictcp_cwnd_event(struct sock *sk, enum tcp_ca_event e
 		}
 		return;
 	}
+#endif /* TCP_LEO_CUBIC */
 	if (event == CA_EVENT_TX_START) {
 		u32 now = tcp_jiffies32;
 		s32 delta;
