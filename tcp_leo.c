@@ -269,7 +269,7 @@ is_leo_recent_handover(u64 off_ms)
 
 	njiffies = leo_jiffies() % LEO_HANDOVER_INTERVAL;
 	return LEO_HANDOVER_START <= njiffies &&
-	njiffies <= LEO_HANDOVER_END + off_ms * NSEC_PER_MSEC * HZ;
+	    njiffies <= LEO_HANDOVER_END + off_ms * NSEC_PER_MSEC * HZ;
 }
 EXPORT_SYMBOL(is_leo_recent_handover);
 
