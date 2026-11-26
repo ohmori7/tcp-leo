@@ -931,14 +931,6 @@ static void cubictcp_cwnd_reduction(struct sock *sk, const struct rate_sample *r
 		return;
 	}
 #endif /* TCP_LEO_CUBIC */
-#if 0
-	if (inet_csk(sk)->icsk_ca_state < TCP_CA_Recovery) {
-		cwnd = max(tcp_snd_cwnd(tp) * gamma / BICTCP_BETA_SCALE, 1U);
-		DP("cwnd %u -> %u,losses=%u", tcp_snd_cwnd(tp), cwnd, rs->losses);
-		tcp_snd_cwnd_set(tp, cwnd);
-		return;
-	}
-#endif
 
 	tp->prr_delivered += rs->acked_sacked;
 	if (delta < 0) {
@@ -955,6 +947,12 @@ static void cubictcp_cwnd_reduction(struct sock *sk, const struct rate_sample *r
 	sndcnt = max(sndcnt, (tp->prr_out ? 0 : 1));
 	/* Force a fast retransmit upon entering fast recovery */
 	cwnd = max(tcp_packets_in_flight(tp) + sndcnt, tcp_snd_cwnd(tp) / 2);
+#ifdef CUBICPP
+	if (inet_csk(sk)->icsk_ca_state < TCP_CA_Recovery) {
+		cwnd = max(tcp_snd_cwnd(tp) * gamma / BICTCP_BETA_SCALE, cwnd);
+		DP("cwnd %u -> %u,losses=%u", tcp_snd_cwnd(tp), cwnd, rs->losses);
+	}
+#endif /* CUBICPP */
 	tcp_snd_cwnd_set(tp, cwnd);
 }
 
